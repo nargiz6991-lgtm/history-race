@@ -16,7 +16,7 @@ function fmtDate(t) {
   const d = new Date(t), z = (n) => String(n).padStart(2, '0');
   return `${z(d.getDate())}.${z(d.getMonth() + 1)}.${d.getFullYear()}, ${z(d.getHours())}:${z(d.getMinutes())}`;
 }
-const GRADES = [5, 6, 7, 8, 9, 10, 11];
+const GRADES = ['5', '6', '7', '7(12)', '8', '9', '10', '11'];   // '7(12)' = 7th grade of the 12-year school
 const LAPS = [1, 2, 3, 5];
 const DIFF_NAMES = { easy: 'Жеңил', medium: 'Орто', hard: 'Оор' };
 function fmtTime(ms) {
@@ -60,7 +60,7 @@ const S = {
   state: null,           // public game state from server
   standings: [],
   config: { pinRequired: false },
-  teacher: { code: null, token: null, settings: { grade: 7, topic: '', laps: 3, speed: 'normal', difficulty: 'medium', autoNext: false }, questions: [], loadedSetId: null },
+  teacher: { code: null, token: null, settings: { grade: '7', topic: '', laps: 3, speed: 'normal', difficulty: 'medium', autoNext: false }, questions: [], loadedSetId: null },
   student: { code: null, name: '', carId: 0, color: CARS[0].colors[0], playerId: null, joined: false, myAnswer: null },
   results: null,
   resultsShownFor: null,
@@ -212,7 +212,7 @@ function renderSetup() {
   $('#join-url').textContent = url;
   $('#qr').src = '/api/qr?text=' + encodeURIComponent(url);
   // grade
-  $('#set-grade').innerHTML = GRADES.map((g) => `<button data-v="${g}" class="${st.grade === g ? 'on' : ''}">${g}-класс</button>`).join('');
+  $('#set-grade').innerHTML = GRADES.map((g) => `<button data-v="${g}" class="${String(st.grade) === g ? 'on' : ''}">${g}-класс</button>`).join('');
   $('#set-laps').innerHTML = LAPS.map((l) => `<button data-v="${l}" class="${st.laps === l ? 'on' : ''}">${l}</button>`).join('');
   $$('#set-speed button').forEach((b) => b.classList.toggle('on', b.dataset.v === st.speed));
   $$('#set-diff button').forEach((b) => b.classList.toggle('on', b.dataset.v === st.difficulty));
@@ -229,7 +229,7 @@ function chipHandler(sel, key, num) {
     SND.clickSound(); syncTeacher();
   });
 }
-chipHandler('#set-grade', 'grade', true);
+chipHandler('#set-grade', 'grade', false);
 chipHandler('#set-laps', 'laps', true);
 chipHandler('#set-speed', 'speed', false);
 chipHandler('#set-diff', 'difficulty', false);
@@ -346,7 +346,7 @@ $('#bank-list').addEventListener('click', async (e) => {
     S.teacher.questions = set.questions.map((q) => ({ ...q }));
     S.teacher.loadedSetId = set.id;
     if (set.topic) S.teacher.settings.topic = set.topic;
-    if (set.grade) S.teacher.settings.grade = set.grade;
+    if (set.grade) S.teacher.settings.grade = String(set.grade);
   } else {
     S.teacher.questions.push(...set.questions.map((q) => ({ ...q })));
     if (!S.teacher.settings.topic && set.topic) S.teacher.settings.topic = set.topic;

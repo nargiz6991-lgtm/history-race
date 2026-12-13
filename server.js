@@ -29,7 +29,8 @@ const SEEDED_FILE = path.join(DATA_DIR, 'seeded.json');   // titles of starter s
 
 const CAR_COUNT = 20;
 const LAP_OPTIONS = [1, 2, 3, 5];
-const GRADES = [5, 6, 7, 8, 9, 10, 11];
+const GRADES = ['5', '6', '7', '7(12)', '8', '9', '10', '11'];   // '7(12)' = 7th grade of the 12-year school
+const normGrade = (v) => (v == null ? null : GRADES.includes(String(v)) ? String(v) : null);
 const SPEEDS = { slow: 30, normal: 20, fast: 12 };          // default seconds per question
 const DIFFICULTY = {                                       // timer multiplier, penalty for wrong answer
   easy: { timeMul: 1.5, wrongPenalty: 0 },
@@ -109,7 +110,7 @@ function createGame() {
     teacherToken: crypto.randomBytes(24).toString('hex'),
     createdAt: Date.now(),
     touchedAt: Date.now(),
-    settings: { grade: 7, topic: '', laps: 3, speed: 'normal', difficulty: 'medium', autoNext: false },
+    settings: { grade: '7', topic: '', laps: 3, speed: 'normal', difficulty: 'medium', autoNext: false },
     questions: [],
     phase: 'lobby',          // lobby | countdown | question | reveal | finished
     paused: false,
@@ -393,7 +394,7 @@ io.on('connection', (socket) => {
     if (!game) return reply(ack, { ok: false, error: 'Уруксат жок' });
     if (!['lobby', 'finished'].includes(game.phase)) return reply(ack, { ok: false, error: 'Жарыш жүрүп жатканда өзгөртүүгө болбойт' });
     const s = data.settings || {};
-    const g = Number(s.grade); if (GRADES.includes(g)) game.settings.grade = g;
+    const g = normGrade(s.grade); if (g) game.settings.grade = g;
     game.settings.topic = str(s.topic, 120);
     const l = Number(s.laps); if (LAP_OPTIONS.includes(l)) game.settings.laps = l;
     if (SPEEDS[s.speed]) game.settings.speed = s.speed;
@@ -468,7 +469,7 @@ io.on('connection', (socket) => {
     if (!title || !questions.length) return reply(ack, { ok: false, error: 'Аталышы жана жок дегенде 1 суроо керек' });
     let set = s.id ? bank.find((x) => x.id === s.id) : null;
     if (!set) { set = { id: newId() }; bank.unshift(set); }
-    Object.assign(set, { title, grade: GRADES.includes(Number(s.grade)) ? Number(s.grade) : null, topic: str(s.topic, 120), questions, updatedAt: Date.now() });
+    Object.assign(set, { title, grade: normGrade(s.grade), topic: str(s.topic, 120), questions, updatedAt: Date.now() });
     try { writeJSON(BANK_FILE, bank); } catch (e) { return reply(ack, { ok: false, error: 'Сактоо катасы' }); }
     reply(ack, { ok: true, id: set.id });
   });
