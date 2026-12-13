@@ -24,7 +24,7 @@
   - Grades 5–11 plus 7(12) (7th grade of the 12-year school), a topic, laps (1/2/3/5), race speed (time per question 30/20/12 s) and difficulty (easy ×1.5 time; hard ×0.75 time and −20 points for a wrong answer).
   - Optional auto-advance to the next question.
   - Unlimited questions: add, edit, delete and reorder them, and set the time for each one.
-  - A reusable **question bank** on the server: load a set to add to or replace your questions, save the current questions as a set, delete sets. 6 starter sets in Kyrgyz are included, among them 40-question sets for grade 11 (Kyrgyz and world history, 20th–21st centuries) and grade 7(12) (Ancient Egypt, Mesopotamia, Ancient Greece, Hellenism, Ancient Rome).
+  - A reusable **question bank** on the server: load a set to add to or replace your questions, save the current questions as a set, delete sets. 7 starter sets in Kyrgyz are included, among them 40-question sets for grade 11 (Kyrgyz and world history, 20th–21st centuries), grade 10 (ancient world history) and grade 7(12) (Ancient Egypt, Mesopotamia, Ancient Greece, Hellenism, Ancient Rome).
   - The teacher sees every student who has joined and can remove a student.
   - Race controls: Start, Pause/Resume, Reveal answer, Next question, Finish, camera modes, full screen, sound on/off.
   - A drawer with the live ranking of all students, showing who has answered.
