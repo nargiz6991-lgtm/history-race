@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: history-race
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: TEACHER_PIN
+        sync: false          # Render asks for it during deploy
+# To keep the question bank and results across restarts, switch to a paid plan and add:
+#    disk:
+#      name: history-race-data
+#      mountPath: /var/data
+#      sizeGB: 1
+# and set the env var DATA_DIR=/var/data

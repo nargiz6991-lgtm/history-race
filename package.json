@@ -1,0 +1,19 @@
+{
+  "name": "history-race",
+  "version": "1.0.0",
+  "description": "HISTORY RACE – Тарых таймашы: 3D multiplayer history quiz racing game",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "express": "^4.22.3",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.4",
+    "three": "^0.170.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
