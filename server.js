@@ -25,6 +25,7 @@ const TEACHER_PIN = (process.env.TEACHER_PIN || '').trim();
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
 const BANK_FILE = path.join(DATA_DIR, 'bank.json');
 const RESULTS_FILE = path.join(DATA_DIR, 'results.json');
+const SEEDED_FILE = path.join(DATA_DIR, 'seeded.json');   // titles of starter sets already added once
 
 const CAR_COUNT = 20;
 const LAP_OPTIONS = [1, 2, 3, 5];
@@ -50,7 +51,17 @@ function writeJSON(file, value) {
   fs.renameSync(tmp, file);
 }
 let bank = readJSON(BANK_FILE, null);
-if (!Array.isArray(bank)) { bank = SEED_BANK.map((s) => ({ ...s, id: newId(), updatedAt: Date.now() })); writeJSON(BANK_FILE, bank); }
+if (!Array.isArray(bank)) bank = [];
+{
+  // add each starter set exactly once, so new starter sets also reach an existing bank,
+  // while a set the teacher deleted is not brought back
+  let seeded = readJSON(SEEDED_FILE, null);
+  if (!Array.isArray(seeded)) seeded = bank.map((s) => s.title);   // older installs: what is in the bank counts as seeded
+  const fresh = SEED_BANK.filter((s) => !seeded.includes(s.title) && !bank.some((b) => b.title === s.title));
+  if (fresh.length) bank.unshift(...fresh.map((s) => ({ ...s, id: newId(), updatedAt: Date.now() })));
+  writeJSON(BANK_FILE, bank);
+  writeJSON(SEEDED_FILE, [...new Set([...seeded, ...SEED_BANK.map((s) => s.title)])]);
+}
 let results = readJSON(RESULTS_FILE, []);
 if (!Array.isArray(results)) results = [];
 
